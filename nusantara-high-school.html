@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara High School — Holistic Excellence & Editorial Showcase</title>
+
+  <!-- Google Fonts: Elegant Serif (Cormorant Garamond) + Clean Sans (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & EDITORIAL LUXURY TOKENS (ROYAL BLUE, WHITE, LIGHT GRAY, GOLD)
+       ========================================================================== */
+    :root {
+      --royal-blue: #0F2557;
+      --royal-blue-deep: #09183B;
+      --royal-blue-soft: #1C3B82;
+      --pure-white: #FFFFFF;
+      --off-white: #FAFBFD;
+      --light-gray: #F2F4F8;
+      --light-gray-2: #E6E9F0;
+      --border-gray: #DCE1EC;
+      --gold: #C5A059;
+      --gold-light: #DEC184;
+      --gold-dark: #9E7B38;
+
+      --text-main: #182032;
+      --text-muted: #556075;
+      --text-light: #8A94A8;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+
+      --shadow-sm: 0 4px 16px rgba(15, 37, 87, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 37, 87, 0.08);
+      --shadow-lg: 0 24px 60px rgba(9, 24, 59, 0.14);
+      --nav-height: 82px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--pure-white);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & REUSABLE EDITORIAL COMPONENTS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2.5rem;
+      }
+    }
+
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    @media (min-width: 1024px) {
+      .section-padding {
+        padding: 7.5rem 0;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--gold);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--royal-blue);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3.35rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-header.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-header.center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* Buttons & Primary Admissions CTA */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.88rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+      border: 1px solid var(--royal-blue);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--royal-blue-deep);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--royal-blue-deep);
+      border: 1px solid var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--royal-blue);
+      border: 1px solid var(--border-gray);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--royal-blue);
+      background-color: var(--light-gray);
+    }
+
+    /* Subtle Fade-in Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. TRANSPARENT ELEGANT NAVBAR + LANGUAGE SWITCHER (ID / EN)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 37, 87, 0.06);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: var(--pure-white);
+      box-shadow: var(--shadow-sm);
+      border-bottom-color: var(--border-gray);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 1180px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-main);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--royal-blue);
+      font-weight: 600;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--light-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+    }
+
+    .nav-cta {
+      display: none;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Hamburger */
+    .mobile-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      padding: 6px;
+    }
+
+    @media (min-width: 1180px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--royal-blue);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .mobile-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Slide Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      height: calc(100vh - var(--nav-height));
+      background-color: var(--pure-white);
+      z-index: 999;
+      padding: 2rem 1.5rem 3rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav-link {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--royal-blue);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (EDITORIAL SPLIT LAYOUT) & STATISTICS CARDS
+       ========================================================================== */
+    .hero {
+      padding-top: calc(var(--nav-height) + 2.5rem);
+      padding-bottom: 4.5rem;
+      background: linear-gradient(180deg, var(--off-white) 0%, var(--pure-white) 100%);
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding-top: calc(var(--nav-height) + 4rem);
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 4rem;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background-color: var(--light-gray);
+      border-left: 3px solid var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--royal-blue);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 5.2vw, 4.35rem);
+      line-height: 1.08;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--royal-blue-soft);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--royal-blue);
+    }
+
+    .pillar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-gray);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 420px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-image-frame img {
+        height: 540px;
+      }
+    }
+
+    .hero-editorial-caption {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      border-top: 2px solid var(--gold);
+    }
+
+    .hero-editorial-caption span {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .hero-editorial-caption p {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--pure-white);
+    }
+
+    /* Statistics Cards Strip */
+    .stats-strip {
+      margin-top: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .stats-strip {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .stat-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-top: 3px solid var(--royal-blue);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-top-color: var(--gold);
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--light-gray);
+      color: var(--royal-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. TENTANG KAMI (CORPORATE INSTITUTIONAL & HOLISTIC PHILOSOPHY)
+       ========================================================================== */
+    .about-section {
+      background-color: var(--light-gray);
+    }
+
+    .about-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .about-editorial-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 4.5rem;
+      }
+    }
+
+    .about-photo-collage {
+      position: relative;
+    }
+
+    .about-main-img {
+      border-radius: var(--radius-sm);
+      height: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-quote-box {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+      padding: 1.75rem;
+      margin-top: -2.5rem;
+      margin-left: 1rem;
+      margin-right: 1rem;
+      position: relative;
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-quote-box blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      margin-bottom: 0.65rem;
+    }
+
+    .about-quote-box cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .vision-mission-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .vision-mission-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .vm-card {
+      background-color: var(--pure-white);
+      padding: 1.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gray);
+    }
+
+    .vm-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--light-gray-2);
+    }
+
+    .vm-card p, .vm-card li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .vm-card ul {
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Core Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 640px) {
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .values-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .value-card {
+      background-color: var(--pure-white);
+      padding: 1.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gray);
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .value-num {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.65rem;
+    }
+
+    .value-card h4 {
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .value-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Organizational Leadership */
+    .leadership-bar {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .leadership-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .leader-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .leader-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .leader-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .leader-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
+
+    .leader-cred {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. AKADEMIK (GRADE X, XI, XII TABS & HOLISTIC PROGRAMS)
+       ========================================================================== */
+    .academic-section {
+      background-color: var(--pure-white);
+    }
+
+    .grade-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-gray);
+      padding-bottom: 1rem;
+    }
+
+    .grade-tab {
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--light-gray);
+      transition: all 0.25s ease;
+    }
+
+    .grade-tab.active {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+    }
+
+    .grade-panel {
+      display: none;
+      background-color: var(--off-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      padding: 2rem;
+      animation: fadePanel 0.4s ease;
+    }
+
+    @media (min-width: 768px) {
+      .grade-panel {
+        padding: 2.75rem;
+      }
+    }
+
+    .grade-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .grade-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 3rem;
+      }
+    }
+
+    .subject-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+    }
+
+    .subject-tag {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      color: var(--royal-blue);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .academic-meta-box {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-left: 3px solid var(--gold);
+      padding: 1.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .academic-meta-box h4 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .academic-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .academic-meta-list strong {
+      color: var(--royal-blue);
+    }
+
+    .holistic-row {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .holistic-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .holistic-card {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+      padding: 2rem;
+      border-radius: var(--radius-sm);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .holistic-card span {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .holistic-card h3 {
+      color: var(--pure-white);
+      font-size: 1.55rem;
+      margin: 0.45rem 0 0.65rem;
+    }
+
+    .holistic-card p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ==========================================================================
+       7. FASILITAS (EDITORIAL FACILITY GALLERY + LIGHTBOX)
+       ========================================================================== */
+    .facilities-section {
+      background-color: var(--light-gray);
+    }
+
+    .facility-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .facility-editorial-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-4 { grid-column: span 4; }
+    }
+
+    .facility-card {
+      background-color: var(--pure-white);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .facility-img-wrap {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+    }
+
+    .facility-img-wrap img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .facility-card:hover .facility-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .facility-zoom-badge {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      background-color: rgba(15, 37, 87, 0.88);
+      color: var(--pure-white);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .facility-caption {
+      padding: 1.45rem 1.6rem;
+    }
+
+    .facility-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .facility-caption h3 {
+      font-size: 1.45rem;
+      margin: 0.25rem 0 0.45rem;
+    }
+
+    .facility-caption p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. KEHIDUPAN SISWA (STUDENT LIFE & DAILY RHYTHM)
+       ========================================================================== */
+    .student-life-section {
+      background-color: var(--pure-white);
+    }
+
+    .life-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .life-split {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4rem;
+      }
+    }
+
+    .life-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 640px) {
+      .life-cards-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .life-card {
+      background-color: var(--off-white);
+      border: 1px solid var(--border-gray);
+      padding: 1.4rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .life-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .life-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .daily-rhythm {
+      background-color: var(--light-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      padding: 2rem;
+    }
+
+    .rhythm-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .rhythm-list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .rhythm-item time {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .rhythm-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--royal-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .rhythm-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. PRESTASI (ACHIEVEMENT SHOWCASE + CATEGORY FILTER)
+       ========================================================================== */
+    .achievements-section {
+      background-color: var(--off-white);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gray);
+      background-color: var(--pure-white);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--royal-blue);
+      color: var(--pure-white);
+      border-color: var(--royal-blue);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .achievement-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .achievement-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .achievement-thumb {
+      position: relative;
+      height: 210px;
+    }
+
+    .achievement-thumb img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .achievement-year {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background-color: var(--gold);
+      color: var(--royal-blue-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+    }
+
+    .achievement-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .achievement-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .achievement-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .achievement-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       10. BERITA (EDITORIAL NEWS MAGAZINE + LIVE SEARCH)
+       ========================================================================== */
+    .news-section {
+      background-color: var(--light-gray);
+    }
+
+    .news-top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .news-top-bar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.78rem 1rem 0.78rem 2.55rem;
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      background-color: var(--pure-white);
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--royal-blue);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .magazine-layout {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .featured-article {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .featured-article-img {
+      height: 330px;
+      overflow: hidden;
+    }
+
+    .featured-article-img img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .featured-article:hover .featured-article-img img {
+      transform: scale(1.03);
+    }
+
+    .featured-article-body {
+      padding: 1.85rem;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .article-meta .date {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .featured-article-body h3 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-article-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .secondary-articles {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .news-side-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem 1.5rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .news-side-card:hover {
+      transform: translateX(4px);
+      border-color: var(--gold);
+    }
+
+    .news-side-card h4 {
+      font-size: 1.28rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .news-side-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. PENDAFTARAN / ADMISSIONS (4 STEPS + FORM + FAQ ACCORDION)
+       ========================================================================== */
+    .admissions-section {
+      background-color: var(--pure-white);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .step-card {
+      background-color: var(--off-white);
+      border: 1px solid var(--border-gray);
+      padding: 1.85rem 1.5rem;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background-color: var(--royal-blue);
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .admissions-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .admissions-workspace {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4.5rem;
+      }
+    }
+
+    .form-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-gray);
+      border-top: 3px solid var(--royal-blue);
+      padding: 2.25rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 768px) {
+      .form-card {
+        padding: 2.75rem;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--royal-blue);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: var(--off-white);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--royal-blue);
+      background-color: var(--pure-white);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 1.1rem;
+      padding: 1rem 1.2rem;
+      background-color: rgba(15, 37, 87, 0.06);
+      border-left: 3px solid var(--gold);
+      font-size: 0.88rem;
+      color: var(--royal-blue);
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--off-white);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--royal-blue);
+    }
+
+    .faq-icon {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      padding: 0 1.35rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 220px;
+      padding-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       12. KONTAK (PREMIUM CONTACT EXPERIENCE)
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--light-gray);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 4rem;
+      }
+    }
+
+    .contact-editorial-photo {
+      height: 250px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-editorial-photo img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-info-item strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info-item span, .contact-info-item a {
+      font-size: 0.95rem;
+      color: var(--royal-blue);
+      font-weight: 500;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 210px;
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-sm);
+      filter: grayscale(20%) contrast(1.02);
+    }
+
+    /* ==========================================================================
+       13. MINIMALIST LUXURY FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--royal-blue-deep);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 4.5rem 0 2.25rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 4rem;
+      }
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--pure-white);
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 360px;
+      margin-top: 0.85rem;
+    }
+
+    .footer-title {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* ==========================================================================
+       14. LIGHTBOX & ARTICLE READER MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 59, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--pure-white);
+      max-width: 780px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: fadePanel 0.35s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--royal-blue);
+      color: var(--pure-white);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 2rem;
+    }
+
+    .modal-content h3 {
+      font-size: 1.85rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .modal-content p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. TRANSPARENT ELEGANT NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Nusantara High School Home">
+        <!-- Classic Academic Crest (SVG Shield with Torch & Open Book) -->
+        <svg width="42" height="48" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 3L6 13V34C6 51.5 17.2 65.8 32 71C46.8 65.8 58 51.5 58 34V13L32 3Z" fill="#0F2557" stroke="#C5A059" stroke-width="2.5"/>
+          <path d="M32 8L11 16.2V34C11 48.5 20.1 60.5 32 65.2C43.9 60.5 53 48.5 53 34V16.2L32 8Z" stroke="#C5A059" stroke-width="1" stroke-opacity="0.6"/>
+          <!-- Torch Flame -->
+          <path d="M32 14C34.5 17.5 35.5 20 33.5 22.5C32.5 23.8 31.5 23.8 30.5 22.5C28.5 20 29.5 17.5 32 14Z" fill="#C5A059"/>
+          <rect x="30.8" y="23.5" width="2.4" height="7" rx="1" fill="#DEC184"/>
+          <!-- Open Book -->
+          <path d="M18 35C22.5 33.5 27.5 34.5 32 37C36.5 34.5 41.5 33.5 46 35V46C41.5 44.5 36.5 45.5 32 48C27.5 45.5 22.5 44.5 18 46V35Z" fill="#FFFFFF" stroke="#C5A059" stroke-width="1.3"/>
+          <line x1="32" y1="37" x2="32" y2="48" stroke="#0F2557" stroke-width="1.2"/>
+          <!-- Monogram -->
+          <text x="32" y="57.5" text-anchor="middle" fill="#DEC184" font-family="Georgia, serif" font-size="8.5" font-weight="bold" letter-spacing="1.5">NHS</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Nusantara</span>
+          <span class="brand-sub">High School</span>
+        </div>
+      </a>
+
+      <!-- Desktop 9-Section Navigation -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#beranda" class="nav-link active" data-i18n="nav_home">Beranda</a>
+        <a href="#tentang" class="nav-link" data-i18n="nav_about">Tentang Kami</a>
+        <a href="#akademik" class="nav-link" data-i18n="nav_academic">Akademik</a>
+        <a href="#fasilitas" class="nav-link" data-i18n="nav_facilities">Fasilitas</a>
+        <a href="#kehidupan" class="nav-link" data-i18n="nav_student">Kehidupan Siswa</a>
+        <a href="#prestasi" class="nav-link" data-i18n="nav_achievements">Prestasi</a>
+        <a href="#berita" class="nav-link" data-i18n="nav_news">Berita</a>
+        <a href="#kontak" class="nav-link" data-i18n="nav_contact">Kontak</a>
+        <a href="#pendaftaran" class="nav-link" data-i18n="nav_admissions">Pendaftaran</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#pendaftaran" class="btn btn-primary nav-cta" data-i18n="cta_apply_short">Daftar Sekarang</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-nav-list">
+      <a href="#beranda" class="mobile-nav-link" data-i18n="nav_home">Beranda</a>
+      <a href="#tentang" class="mobile-nav-link" data-i18n="nav_about">Tentang Kami</a>
+      <a href="#akademik" class="mobile-nav-link" data-i18n="nav_academic">Akademik</a>
+      <a href="#fasilitas" class="mobile-nav-link" data-i18n="nav_facilities">Fasilitas</a>
+      <a href="#kehidupan" class="mobile-nav-link" data-i18n="nav_student">Kehidupan Siswa</a>
+      <a href="#prestasi" class="mobile-nav-link" data-i18n="nav_achievements">Prestasi</a>
+      <a href="#berita" class="mobile-nav-link" data-i18n="nav_news">Berita</a>
+      <a href="#kontak" class="mobile-nav-link" data-i18n="nav_contact">Kontak</a>
+      <a href="#pendaftaran" class="mobile-nav-link" data-i18n="nav_admissions">Pendaftaran</a>
+    </div>
+    <a href="#pendaftaran" class="btn btn-gold mobile-nav-link" data-i18n="cta_apply_hero">Pendaftaran Siswa Baru</a>
+  </div>
+
+  <!-- ========================================================================
+       2. BERANDA / INSTITUTIONAL HOMEPAGE (SPLIT HERO + STATISTICS CARDS)
+       ======================================================================== -->
+  <section id="beranda" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left Column: Editorial Headline & Primary CTA -->
+        <div class="reveal">
+          <div class="hero-badge" data-i18n="hero_badge">Penerimaan Tahun Ajaran 2026 / 2027</div>
+          <h1 class="hero-title" data-i18n="hero_title">
+            Membentuk Pemimpin Masa Depan Melalui <em>Keunggulan Holistik.</em>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Nusantara High School memadukan ketajaman akademik berstandar global dengan pembentukan karakter luhur, kepemimpinan, serta eksplorasi bakat setiap siswa dalam lingkungan kampus yang inspiratif.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#pendaftaran" class="btn btn-primary" data-i18n="cta_apply_hero">
+              Pendaftaran Siswa Baru
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#tentang" class="btn btn-outline" data-i18n="cta_explore">Jelajahi Profil Sekolah</a>
+          </div>
+          <div class="hero-pillars">
+            <div class="pillar-item"><span class="pillar-dot"></span><span data-i18n="pillar_1">Kurikulum Holistik</span></div>
+            <div class="pillar-item"><span class="pillar-dot"></span><span data-i18n="pillar_2">Karakter & Kepemimpinan</span></div>
+            <div class="pillar-item"><span class="pillar-dot"></span><span data-i18n="pillar_3">Rasio Kelas 1 : 18</span></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Large Editorial Campus Photography -->
+        <div class="hero-visual reveal">
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85" alt="Gedung Utama Nusantara High School" />
+            <div class="hero-editorial-caption">
+              <span data-i18n="hero_cap_tag">Kampus Utama • Akreditasi A Unggul</span>
+              <p data-i18n="hero_cap_title">Tradisi Akademik Berkelas dalam Atmosfer Belajar Modern</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="stats-strip reveal">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="stat-number">98.4%</div>
+          <div class="stat-label" data-i18n="stat_1_label">Diterima Universitas Top</div>
+          <div class="stat-note" data-i18n="stat_1_note">PTN unggulan & universitas dunia</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-number">1 : 18</div>
+          <div class="stat-label" data-i18n="stat_2_label">Rasio Guru & Siswa</div>
+          <div class="stat-note" data-i18n="stat_2_note">Pendampingan personal intensif</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          </div>
+          <div class="stat-number">140+</div>
+          <div class="stat-label" data-i18n="stat_3_label">Penghargaan Nasional & Global</div>
+          <div class="stat-note" data-i18n="stat_3_note">Olimpiade sains, seni, dan debat</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="stat-number">32</div>
+          <div class="stat-label" data-i18n="stat_4_label">Klub & Ekstrakurikuler</div>
+          <div class="stat-note" data-i18n="stat_4_note">Riset, kepemimpinan, olahraga & seni</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. TENTANG KAMI (CORPORATE INSTITUTIONAL)
+       ======================================================================== -->
+  <section id="tentang" class="about-section section-padding">
+    <div class="container">
+      <div class="about-editorial-grid reveal">
+        <div class="about-photo-collage">
+          <img class="about-main-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85" alt="Suasana Diskusi Akademik Nusantara High School" />
+          <div class="about-quote-box">
+            <blockquote data-i18n="about_quote">
+              “Pendidikan sejati tidak sekadar mengasah kecerdasan intelektual, melainkan menumbuhkan integritas, empati, dan keberanian untuk memberi dampak.”
+            </blockquote>
+            <cite data-i18n="about_quote_author">— Dr. Hendra Wijaya, M.Ed. • Kepala Sekolah</cite>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" data-i18n="about_eyebrow">Tentang Institusi</span>
+          <h2 class="section-title" data-i18n="about_title">Warisan Keunggulan & Filosofi Holistic Education</h2>
+          <p class="section-desc" style="margin-bottom: 1.2rem;" data-i18n="about_p1">
+            Didirikan pada tahun 1998, Nusantara High School hadir sebagai institusi pendidikan menengah atas yang berdedikasi mencetak generasi cendekia berkarakter kebangsaan dan berwawasan global.
+          </p>
+          <p class="section-desc" data-i18n="about_p2">
+            Melalui pendekatan <strong>Holistic Education</strong>, setiap siswa dibimbing secara seimbang dalam aspek kognitif, kedisiplinan moral, kreativitas seni, ketangguhan fisik, serta jiwa kepemimpinan kolaboratif.
+          </p>
+
+          <div class="vision-mission-cards">
+            <div class="vm-card">
+              <h3 data-i18n="vision_title">Visi Sekolah</h3>
+              <p data-i18n="vision_text">
+                Menjadi sekolah menengah atas rujukan utama yang melahirkan pemimpin berintegritas, berpikir kritis, dan unggul di kancah nasional maupun internasional.
+              </p>
+            </div>
+            <div class="vm-card">
+              <h3 data-i18n="mission_title">Misi Utama</h3>
+              <ul>
+                <li data-i18n="mission_1">Menyelenggarakan pembelajaran berbasis riset dan berpikir kritis.</li>
+                <li data-i18n="mission_2">Menanamkan budaya disiplin, etika, dan kepedulian sosial.</li>
+                <li data-i18n="mission_3">Mengembangkan potensi unik setiap siswa secara terarah.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Values -->
+      <div class="values-grid reveal">
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <h4 data-i18n="val_1_t">Integritas</h4>
+          <p data-i18n="val_1_d">Menjunjung tinggi kejujuran akademik, tanggung jawab pribadi, dan etika dalam setiap tindakan.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <h4 data-i18n="val_2_t">Keunggulan</h4>
+          <p data-i18n="val_2_d">Mendorong standar tertinggi dalam penguasaan ilmu pengetahuan, riset, dan karya kreatif.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <h4 data-i18n="val_3_t">Kepemimpinan</h4>
+          <p data-i18n="val_3_d">Melatih keberanian mengambil inisiatif, kemampuan komunikasi, dan kolaborasi lintas budaya.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">04</div>
+          <h4 data-i18n="val_4_t">Keseimbangan</h4>
+          <p data-i18n="val_4_d">Menyelaraskan ketajaman intelektual dengan kesehatan jasmani, seni, dan kepekaan sosial.</p>
+        </div>
+      </div>
+
+      <!-- Organizational Structure / Leadership -->
+      <div class="leadership-bar reveal">
+        <div class="leader-item">
+          <img class="leader-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Kepala Sekolah" />
+          <div>
+            <div class="leader-role" data-i18n="lead_1_r">Kepala Sekolah</div>
+            <div class="leader-name">Dr. Hendra Wijaya, M.Ed.</div>
+            <div class="leader-cred">Ph.D. Educational Leadership</div>
+          </div>
+        </div>
+        <div class="leader-item">
+          <img class="leader-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Wakil Bidang Akademik" />
+          <div>
+            <div class="leader-role" data-i18n="lead_2_r">Wakil Bidang Akademik</div>
+            <div class="leader-name">Ratna Kusumawardhani, M.Sc.</div>
+            <div class="leader-cred" data-i18n="lead_2_c">Kurikulum & Riset Siswa</div>
+          </div>
+        </div>
+        <div class="leader-item">
+          <img class="leader-avatar" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Wakil Bidang Kesiswaan" />
+          <div>
+            <div class="leader-role" data-i18n="lead_3_r">Wakil Bidang Kesiswaan</div>
+            <div class="leader-name">Bagas Prakoso, M.Psi.</div>
+            <div class="leader-cred" data-i18n="lead_3_c">Karakter & Pengembangan Bakat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. AKADEMIK (COMPLETE ACADEMIC SYSTEM: GRADE X, XI, XII)
+       ======================================================================== -->
+  <section id="akademik" class="academic-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="acad_eyebrow">Sistem Akademik</span>
+        <h2 class="section-title" data-i18n="acad_title">Kurikulum Terstruktur untuk Pertumbuhan Holistik</h2>
+        <p class="section-desc" data-i18n="acad_desc">
+          Mengintegrasikan Kurikulum Nasional Merdeka dengan pengayaan standar internasional (Cambridge Enrichment), pembelajaran berbasis proyek, dan asesmen portofolio berkelanjutan.
+        </p>
+      </div>
+
+      <!-- Grade Level Interactive Tabs -->
+      <div class="grade-tabs reveal" role="tablist">
+        <button type="button" class="grade-tab active" data-grade="x" data-i18n="tab_grade_x">Kelas X — Fondasi & Eksplorasi</button>
+        <button type="button" class="grade-tab" data-grade="xi" data-i18n="tab_grade_xi">Kelas XI — Penjurusan & Riset</button>
+        <button type="button" class="grade-tab" data-grade="xii" data-i18n="tab_grade_xii">Kelas XII — Akselerasi & Universitas</button>
+      </div>
+
+      <!-- Panel Grade X -->
+      <div class="grade-panel active reveal" id="grade-x">
+        <div class="grade-grid">
+          <div>
+            <span class="eyebrow" data-i18n="gx_tag">Tahun Pertama • Foundation Year</span>
+            <h3 style="font-size: 2rem; margin-bottom: 0.85rem;" data-i18n="gx_title">Membangun Fondasi Literasi, Numerasi, dan Karakter</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="gx_desc">
+              Siswa Kelas X diperkenalkan pada seluruh spektrum ilmu pengetahuan untuk memetakan minat dan bakat alami sebelum memilih fokus peminatan di jenjang berikutnya.
+            </p>
+            <div class="subject-tags">
+              <span class="subject-tag">Matematika Lanjut</span>
+              <span class="subject-tag">Fisika, Kimia & Biologi Terpadu</span>
+              <span class="subject-tag">Ekonomi & Sosiologi</span>
+              <span class="subject-tag">Bahasa Inggris Akademik</span>
+              <span class="subject-tag">Informatika & Coding</span>
+              <span class="subject-tag">Seni & Desain</span>
+            </div>
+          </div>
+          <div class="academic-meta-box">
+            <h4 data-i18n="acad_eval_title">Metode & Evaluasi Kelas X</h4>
+            <ul class="academic-meta-list">
+              <li><strong data-i18n="eval_m_label">Metode:</strong> <span data-i18n="gx_m">Inquiry-Based Learning, diskusi seminar kecil, dan praktikum laboratorium mingguan.</span></li>
+              <li><strong data-i18n="eval_p_label">Program Unggulan:</strong> <span data-i18n="gx_p">Leadership Camp & Pemetaan Bakat Psikometrik.</span></li>
+              <li><strong data-i18n="eval_a_label">Sistem Penilaian:</strong> <span data-i18n="gx_a">Asesmen formatif berkelanjutan, proyek kolaboratif, dan evaluasi tengah/akhir semester.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Grade XI -->
+      <div class="grade-panel" id="grade-xi">
+        <div class="grade-grid">
+          <div>
+            <span class="eyebrow" data-i18n="gxi_tag">Tahun Kedua • Specialization & Research</span>
+            <h3 style="font-size: 2rem; margin-bottom: 0.85rem;" data-i18n="gxi_title">Pendalaman Peminatan & Karya Tulis Ilmiah</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="gxi_desc">
+              Siswa memilih klaster peminatan (STEM, Ilmu Sosial & Ekonomi, atau Humaniora & Bahasa) disertai bimbingan riset individual bersama dosen dan guru pembimbing.
+            </p>
+            <div class="subject-tags">
+              <span class="subject-tag">Kalkulus & Statistika</span>
+              <span class="subject-tag">Riset Bioteknologi / Fisika</span>
+              <span class="subject-tag">Bisnis & Ekonomi Global</span>
+              <span class="subject-tag">Hubungan Internasional</span>
+              <span class="subject-tag">Metodologi Penelitian</span>
+              <span class="subject-tag">Public Speaking & Debat</span>
+            </div>
+          </div>
+          <div class="academic-meta-box">
+            <h4 data-i18n="acad_eval_title_2">Metode & Evaluasi Kelas XI</h4>
+            <ul class="academic-meta-list">
+              <li><strong data-i18n="eval_m_label_2">Metode:</strong> <span data-i18n="gxi_m">Problem-Based Learning, studi kasus industri, dan pendampingan riset satu-lawan-satu.</span></li>
+              <li><strong data-i18n="eval_p_label_2">Program Unggulan:</strong> <span data-i18n="gxi_p">Nusantara Young Scholars Symposium & Olimpiade Sains.</span></li>
+              <li><strong data-i18n="eval_a_label_2">Sistem Penilaian:</strong> <span data-i18n="gxi_a">Sidang karya ilmiah, portofolio digital, dan ujian kompetensi analitis.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Grade XII -->
+      <div class="grade-panel" id="grade-xii">
+        <div class="grade-grid">
+          <div>
+            <span class="eyebrow" data-i18n="gxii_tag">Tahun Ketiga • University Readiness</span>
+            <h3 style="font-size: 2rem; margin-bottom: 0.85rem;" data-i18n="gxii_title">Kematangan Akademik & Persiapan Perguruan Tinggi</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="gxii_desc">
+              Fokus pada penguasaan materi tingkat lanjut, proyek pengabdian masyarakat (Capstone Project), serta konsultasi intensif menuju universitas terbaik di dalam dan luar negeri.
+            </p>
+            <div class="subject-tags">
+              <span class="subject-tag">Kapita Selekta Sains / Sosial</span>
+              <span class="subject-tag">Persiapan UTBK-SNBT & SAT/IELTS</span>
+              <span class="subject-tag">Capstone Social Project</span>
+              <span class="subject-tag">Etika Kepemimpinan</span>
+              <span class="subject-tag">Penulisan Esai Akademik</span>
+            </div>
+          </div>
+          <div class="academic-meta-box">
+            <h4 data-i18n="acad_eval_title_3">Metode & Evaluasi Kelas XII</h4>
+            <ul class="academic-meta-list">
+              <li><strong data-i18n="eval_m_label_3">Metode:</strong> <span data-i18n="gxii_m">Klinik akademik terfokus, simulasi ujian berkala, dan mentoring karier.</span></li>
+              <li><strong data-i18n="eval_p_label_3">Program Unggulan:</strong> <span data-i18n="gxii_p">University Admissions Clinic & Global Alumni Mentorship.</span></li>
+              <li><strong data-i18n="eval_a_label_3">Sistem Penilaian:</strong> <span data-i18n="gxii_a">Ujian akhir terstandar, presentasi Capstone Project, dan evaluasi kesiapan studi lanjut.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Holistic Enrichment Strip -->
+      <div class="holistic-row reveal">
+        <div class="holistic-card">
+          <span data-i18n="hol_1_tag">Program Unggulan 01</span>
+          <h3 data-i18n="hol_1_t">Bilingual & Global Immersion</h3>
+          <p data-i18n="hol_1_d">Pengantar bilingual pada mata pelajaran sains dan ekonomi serta program pertukaran pelajar internasional.</p>
+        </div>
+        <div class="holistic-card">
+          <span data-i18n="hol_2_tag">Program Unggulan 02</span>
+          <h3 data-i18n="hol_2_t">Character & Ethics Studio</h3>
+          <p data-i18n="hol_2_d">Pembinaan kedisiplinan, kecerdasan emosional, dan proyek sosial nyata setiap semester.</p>
+        </div>
+        <div class="holistic-card">
+          <span data-i18n="hol_3_tag">Program Unggulan 03</span>
+          <h3 data-i18n="hol_3_t">Academic Counseling</h3>
+          <p data-i18n="hol_3_d">Konselor akademik khusus yang merancang peta jalan studi lanjut setiap siswa sejak Kelas X.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. FASILITAS (PREMIUM EDITORIAL FACILITY GALLERY)
+       ======================================================================== -->
+  <section id="fasilitas" class="facilities-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="fac_eyebrow">Fasilitas Kampus</span>
+        <h2 class="section-title" data-i18n="fac_title">Ruang Belajar Dirancang untuk Inspirasi & Presisi</h2>
+        <p class="section-desc" data-i18n="fac_desc">
+          Klik pada setiap foto fasilitas untuk melihat tampilan penuh dan detail arsitektur pendukung pembelajaran siswa.
+        </p>
+      </div>
+
+      <div class="facility-editorial-grid reveal">
+        <!-- Item 1 (Span 7) -->
+        <article class="facility-card span-7" data-lightbox-img="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1400&q=85" data-lightbox-tag="Academic Hub" data-lightbox-title="Perpustakaan Utama & Ruang Riset Digital" data-lightbox-desc="Koleksi lebih dari 25.000 buku cetak, jurnal akademik internasional, serta ruang diskusi kedap suara untuk riset mandiri siswa.">
+          <div class="facility-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=85" alt="Perpustakaan Nusantara High School" />
+            <span class="facility-zoom-badge" data-i18n="zoom_label">Perbesar Foto</span>
+          </div>
+          <div class="facility-caption">
+            <span class="facility-tag">Academic Hub</span>
+            <h3 data-i18n="fac_1_t">Perpustakaan Utama & Ruang Riset Digital</h3>
+            <p data-i18n="fac_1_d">Koleksi lebih dari 25.000 literatur cetak, akses jurnal global, serta ruang baca yang tenang dan hangat.</p>
+          </div>
+        </article>
+
+        <!-- Item 2 (Span 5) -->
+        <article class="facility-card span-5" data-lightbox-img="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=85" data-lightbox-tag="STEM Center" data-lightbox-title="Laboratorium Sains & Robotika Terpadu" data-lightbox-desc="Dilengkapi perangkat eksperimen fisika, kimia analitik, biologi molekuler, dan workshop robotika berstandar keselamatan tinggi.">
+          <div class="facility-img-wrap">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85" alt="Laboratorium Sains Nusantara High School" />
+            <span class="facility-zoom-badge" data-i18n="zoom_label">Perbesar Foto</span>
+          </div>
+          <div class="facility-caption">
+            <span class="facility-tag">STEM Center</span>
+            <h3 data-i18n="fac_2_t">Laboratorium Sains & Robotika</h3>
+            <p data-i18n="fac_2_d">Fasilitas eksperimen fisika, kimia, biologi, dan rekayasa teknologi dengan standar keselamatan internasional.</p>
+          </div>
+        </article>
+
+        <!-- Item 3 (Span 4) -->
+        <article class="facility-card span-4" data-lightbox-img="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=85" data-lightbox-tag="Smart Classroom" data-lightbox-title="Ruang Kelas Kolaboratif" data-lightbox-desc="Tata ruang ergonomis berkapasitas maksimal 18 siswa dengan papan interaktif dan pencahayaan alami.">
+          <div class="facility-img-wrap">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85" alt="Ruang Kelas Nusantara High School" />
+            <span class="facility-zoom-badge" data-i18n="zoom_label">Perbesar Foto</span>
+          </div>
+          <div class="facility-caption">
+            <span class="facility-tag">Smart Classroom</span>
+            <h3 data-i18n="fac_3_t">Ruang Kelas Kolaboratif</h3>
+            <p data-i18n="fac_3_d">Kapasitas 18 siswa dengan tata ruang ergonomis, pencahayaan alami, dan perangkat presentasi interaktif.</p>
+          </div>
+        </article>
+
+        <!-- Item 4 (Span 4) -->
+        <article class="facility-card span-4" data-lightbox-img="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=1400&q=85" data-lightbox-tag="Arts & Culture" data-lightbox-title="Auditorium & Studio Seni Pertunjukan" data-lightbox-desc="Ruang akustik berkapasitas 500 kursi untuk pementasan orkestra, teater, seminar tamu, dan forum debat.">
+          <div class="facility-img-wrap">
+            <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=85" alt="Auditorium Seni Nusantara High School" />
+            <span class="facility-zoom-badge" data-i18n="zoom_label">Perbesar Foto</span>
+          </div>
+          <div class="facility-caption">
+            <span class="facility-tag">Arts & Culture</span>
+            <h3 data-i18n="fac_4_t">Auditorium & Studio Seni</h3>
+            <p data-i18n="fac_4_d">Panggung akustik untuk resital musik, teater, pameran seni rupa, dan kuliah umum tokoh nasional.</p>
+          </div>
+        </article>
+
+        <!-- Item 5 (Span 4) -->
+        <article class="facility-card span-4" data-lightbox-img="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1400&q=85" data-lightbox-tag="Athletic Complex" data-lightbox-title="Kompleks Olahraga Indoor & Outdoor" data-lightbox-desc="Lapangan basket indoor standar kompetisi, lintasan lari, lapangan futsal, dan pusat kebugaran siswa.">
+          <div class="facility-img-wrap">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85" alt="Fasilitas Olahraga Nusantara High School" />
+            <span class="facility-zoom-badge" data-i18n="zoom_label">Perbesar Foto</span>
+          </div>
+          <div class="facility-caption">
+            <span class="facility-tag">Athletic Complex</span>
+            <h3 data-i18n="fac_5_t">Kompleks Olahraga Terpadu</h3>
+            <p data-i18n="fac_5_d">Arena basket indoor, lapangan hijau, dan fasilitas kebugaran untuk membentuk sportivitas dan ketahanan fisik.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. KEHIDUPAN SISWA (COMPLETE STUDENT LIFE)
+       ======================================================================== -->
+  <section id="kehidupan" class="student-life-section section-padding">
+    <div class="container">
+      <div class="life-split reveal">
+        <div>
+          <span class="eyebrow" data-i18n="life_eyebrow">Kehidupan Siswa</span>
+          <h2 class="section-title" data-i18n="life_title">Ruang Tumbuh di Luar Dinding Kelas</h2>
+          <p class="section-desc" style="margin-bottom: 2rem;" data-i18n="life_desc">
+            Di Nusantara High School, setiap sore adalah kesempatan untuk mengasah bakat, berorganisasi, dan membangun persahabatan seumur hidup melalui komunitas yang suportif.
+          </p>
+
+          <div class="life-cards-grid">
+            <div class="life-card">
+              <h4 data-i18n="life_c1_t">Organisasi Siswa (OSIS & MPK)</h4>
+              <p data-i18n="life_c1_d">Melatih tata kelola organisasi, manajemen acara besar sekolah, dan diplomasi perwakilan siswa.</p>
+            </div>
+            <div class="life-card">
+              <h4 data-i18n="life_c2_t">Klub Sains & Model UN</h4>
+              <p data-i18n="life_c2_d">Forum debat bahasa Inggris, simulasi sidang PBB, robotika, dan klub karya ilmiah remaja.</p>
+            </div>
+            <div class="life-card">
+              <h4 data-i18n="life_c3_t">Seni, Musik & Jurnalistik</h4>
+              <p data-i18n="life_c3_d">Orkestra kamar, paduan suara, fotografi editorial, teater, dan redaksi majalah kampus.</p>
+            </div>
+            <div class="life-card">
+              <h4 data-i18n="life_c4_t">Bakti Sosial & Lingkungan</h4>
+              <p data-i18n="life_c4_d">Program mengajar desa binaan, konservasi lingkungan, dan gerakan filantropi siswa.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-lg);">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Aktivitas Kolaborasi Siswa Nusantara High School" style="height: 460px; width: 100%;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Rhythm -->
+      <div class="daily-rhythm reveal">
+        <span class="eyebrow" style="margin-bottom: 0.4rem;" data-i18n="rhythm_eyebrow">Ritme Harian Siswa</span>
+        <h3 style="font-size: 1.65rem;" data-i18n="rhythm_title">Keseimbangan Akademik, Refleksi, dan Ekstrakurikuler</h3>
+        <div class="rhythm-list">
+          <div class="rhythm-item">
+            <time>07.15 – 07.45</time>
+            <strong data-i18n="rhy_1_t">Morning Assembly & Literasi</strong>
+            <span data-i18n="rhy_1_d">Refleksi pagi, pembinaan karakter, dan sesi membaca senyap bersama wali kelas.</span>
+          </div>
+          <div class="rhythm-item">
+            <time>07.45 – 12.15</time>
+            <strong data-i18n="rhy_2_t">Sesi Akademik Inti</strong>
+            <span data-i18n="rhy_2_d">Pembelajaran interaktif di kelas kolaboratif dan praktikum laboratorium.</span>
+          </div>
+          <div class="rhythm-item">
+            <time>13.15 – 15.00</time>
+            <strong data-i18n="rhy_3_t">Seminar Peminatan & Riset</strong>
+            <span data-i18n="rhy_3_d">Pendalaman mata pelajaran pilihan, klinik akademik, dan bimbingan karya ilmiah.</span>
+          </div>
+          <div class="rhythm-item">
+            <time>15.15 – 17.00</time>
+            <strong data-i18n="rhy_4_t">Ekstrakurikuler & Olahraga</strong>
+            <span data-i18n="rhy_4_d">Latihan klub seni, olahraga tim, rapat OSIS, dan pengembangan minat bakat.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. PRESTASI (PREMIUM ACHIEVEMENT SHOWCASE + CATEGORY FILTER)
+       ======================================================================== -->
+  <section id="prestasi" class="achievements-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="ach_eyebrow">Jejak Prestasi</span>
+        <h2 class="section-title" data-i18n="ach_title">Dedikasi yang Berbuah Pengakuan Nasional & Dunia</h2>
+        <p class="section-desc" data-i18n="ach_desc">
+          Saring pencapaian siswa dan institusi Nusantara High School berdasarkan bidang keahlian.
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-bar reveal" role="group" aria-label="Filter Prestasi">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="flt_all">Semua Kategori</button>
+        <button type="button" class="filter-btn" data-filter="sains" data-i18n="flt_science">Sains & Riset</button>
+        <button type="button" class="filter-btn" data-filter="kepemimpinan" data-i18n="flt_leadership">Debat & Kepemimpinan</button>
+        <button type="button" class="filter-btn" data-filter="seni" data-i18n="flt_arts">Seni & Olahraga</button>
+      </div>
+
+      <div class="achievement-grid reveal" id="achievementGrid">
+        <!-- Card 1 -->
+        <article class="achievement-card" data-category="sains">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Medali Emas Olimpiade Sains" />
+            <span class="achievement-year">2026</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_1_cat">Sains & Riset • Internasional</span>
+            <h3 data-i18n="ach_1_t">Medali Emas Asia-Pacific Physics Olympiad</h3>
+            <p data-i18n="ach_1_d">Diraih oleh tim riset fisika Kelas XI atas inovasi sensor optik hemat energi.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="achievement-card" data-category="kepemimpinan">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="Best Delegation Model UN" />
+            <span class="achievement-year">2026</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_2_cat">Debat & Kepemimpinan • Global</span>
+            <h3 data-i18n="ach_2_t">Best Delegation — Harvard Model UN Asia</h3>
+            <p data-i18n="ach_2_d">Delegasi Nusantara High School meraih predikat tertinggi dalam komite kebijakan iklim.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="achievement-card" data-category="seni">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Festival Orkestra Pelajar" />
+            <span class="achievement-year">2025</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_3_cat">Seni & Budaya • Nasional</span>
+            <h3 data-i18n="ach_3_t">Juara 1 Festival Orkestra & Paduan Suara Pelajar</h3>
+            <p data-i18n="ach_3_d">Penampilan aransemen simfoni nusantara memukau dewan juri tingkat nasional.</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="achievement-card" data-category="sains">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Kompetisi Robotika Nasional" />
+            <span class="achievement-year">2025</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_4_cat">Sains & Riset • Nasional</span>
+            <h3 data-i18n="ach_4_t">Grand Champion Olimpiade Robotika & AI</h3>
+            <p data-i18n="ach_4_d">Purwarupa robot otonom pemilah limbah cerdas karya klub robotika NHS.</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="achievement-card" data-category="seni">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80" alt="Kejuaraan Basket Pelajar" />
+            <span class="achievement-year">2025</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_5_cat">Olahraga • Regional</span>
+            <h3 data-i18n="ach_5_t">Juara Utama Liga Basket Antar-SMA</h3>
+            <p data-i18n="ach_5_d">Tim putra dan putri Nusantara mencetak rekor tak terkalahkan sepanjang musim.</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="achievement-card" data-category="kepemimpinan">
+          <div class="achievement-thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Social Entrepreneurship Award" />
+            <span class="achievement-year">2025</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-cat" data-i18n="ach_6_cat">Kepemimpinan • Nasional</span>
+            <h3 data-i18n="ach_6_t">Penghargaan Inovasi Sosial Pelajar Indonesia</h3>
+            <p data-i18n="ach_6_d">Program literasi keuangan bagi UMKM lokal yang digagas siswa Kelas XI.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. BERITA (EDITORIAL NEWS MAGAZINE + SEARCH)
+       ======================================================================== -->
+  <section id="berita" class="news-section section-padding">
+    <div class="container">
+      <div class="news-top-bar reveal">
+        <div>
+          <span class="eyebrow" data-i18n="news_eyebrow">Jurnal & Berita</span>
+          <h2 class="section-title" style="margin-bottom: 0;" data-i18n="news_title">Warta Kampus Nusantara</h2>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="newsSearch" placeholder="Cari artikel atau topik..." aria-label="Cari Berita" />
+        </div>
+      </div>
+
+      <div class="magazine-layout reveal" id="newsContainer">
+        <!-- Featured Story -->
+        <article class="featured-article news-item" data-keywords="wisuda angkatan universitas dunia beasiswa" data-modal-title="98,4% Lulusan Angkatan 2026 Diterima di Perguruan Tinggi Terbaik Dunia" data-modal-tag="Editorial Utama • 18 Mei 2026" data-modal-img="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85" data-modal-body="Nusantara High School kembali mencatatkan tonggak sejarah akademik. Sebanyak 98,4% lulusan angkatan 2026 berhasil diterima di berbagai perguruan tinggi ternama, termasuk Universitas Indonesia, ITB, UGM, National University of Singapore, University of Melbourne, dan University of Toronto, dengan 42% di antaranya meraih beasiswa penuh maupun parsial.">
+          <div class="featured-article-img">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85" alt="Perayaan Kelulusan Nusantara High School" />
+          </div>
+          <div class="featured-article-body">
+            <div class="article-meta">
+              <span data-i18n="news_feat_cat">Editorial Utama</span>
+              <span>•</span>
+              <span class="date">18 Mei 2026</span>
+            </div>
+            <h3 data-i18n="news_feat_t">98,4% Lulusan Angkatan 2026 Diterima di Perguruan Tinggi Terbaik Dunia</h3>
+            <p data-i18n="news_feat_d">
+              Pendampingan konseling akademik sejak Kelas X serta budaya riset mandiri mengantarkan para lulusan menembus kampus-kampus terkemuka di Asia, Eropa, dan Amerika Utara.
+            </p>
+            <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--royal-blue);" data-i18n="read_more">Baca Selengkapnya →</span>
+          </div>
+        </article>
+
+        <!-- Secondary Stories -->
+        <div class="secondary-articles">
+          <article class="news-side-card news-item" data-keywords="simposium riset ilmiah stem laboratorium" data-modal-title="Nusantara Young Scholars Symposium 2026 Hadirkan 65 Karya Riset" data-modal-tag="Akademik • 04 Mei 2026" data-modal-img="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=85" data-modal-body="Siswa Kelas XI mempresentasikan 65 makalah penelitian di hadapan panel akademisi perguruan tinggi. Topik meliputi energi terbarukan, ekonomi sirkular, hingga kajian sosiologi digital.">
+            <div class="article-meta">
+              <span data-i18n="news_s1_cat">Akademik</span>
+              <span>•</span>
+              <span class="date">04 Mei 2026</span>
+            </div>
+            <h4 data-i18n="news_s1_t">Nusantara Young Scholars Symposium 2026 Hadirkan 65 Karya Riset</h4>
+            <p data-i18n="news_s1_d">Panel akademisi universitas menguji langsung penelitian siswa Kelas XI di bidang energi bersih dan humaniora.</p>
+          </article>
+
+          <article class="news-side-card news-item" data-keywords="kepemimpinan leadership camp karakter alam" data-modal-title="Expedition Leadership Camp: Menempa Ketangguhan Karakter Siswa Kelas X" data-modal-tag="Kehidupan Siswa • 21 April 2026" data-modal-img="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85" data-modal-body="Selama empat hari di kawasan konservasi pegunungan, seluruh siswa Kelas X mengikuti pelatihan navigasi, manajemen krisis kelompok, dan proyek konservasi ekosistem lokal.">
+            <div class="article-meta">
+              <span data-i18n="news_s2_cat">Kehidupan Siswa</span>
+              <span>•</span>
+              <span class="date">21 April 2026</span>
+            </div>
+            <h4 data-i18n="news_s2_t">Expedition Leadership Camp: Menempa Karakter Siswa Kelas X</h4>
+            <p data-i18n="news_s2_d">Pembelajaran berbasis pengalaman di alam terbuka untuk membangun solidaritas dan ketangguhan mental.</p>
+          </article>
+
+          <article class="news-side-card news-item" data-keywords="beasiswa prestasi pendaftaran gelombang baru" data-modal-title="Pembukaan Beasiswa Prestasi Nusantara untuk Calon Siswa Baru" data-modal-tag="Pendaftaran • 10 April 2026" data-modal-img="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85" data-modal-body="Nusantara High School membuka kesempatan beasiswa hingga 100% biaya pendidikan bagi calon siswa berprestasi di bidang sains, kepemimpinan, seni, dan olahraga.">
+            <div class="article-meta">
+              <span data-i18n="news_s3_cat">Pendaftaran</span>
+              <span>•</span>
+              <span class="date">10 April 2026</span>
+            </div>
+            <h4 data-i18n="news_s3_t">Pembukaan Beasiswa Prestasi Nusantara untuk Calon Siswa Baru</h4>
+            <p data-i18n="news_s3_d">Apresiasi penuh bagi talenta muda berprestasi di bidang akademik, kepemimpinan, seni, maupun olahraga.</p>
+          </article>
+        </div>
+      </div>
+      <p id="newsEmptyState" style="display: none; text-align: center; color: var(--text-muted); margin-top: 2rem;" data-i18n="news_empty">
+        Tidak ditemukan artikel yang sesuai dengan kata kunci pencarian Anda.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. PENDAFTARAN / ADMISSIONS (STEP-BY-STEP + ONLINE FORM + FAQ ACCORDION)
+       ======================================================================== -->
+  <section id="pendaftaran" class="admissions-section section-padding">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="eyebrow" data-i18n="adm_eyebrow">Pendaftaran Siswa Baru</span>
+        <h2 class="section-title" data-i18n="adm_title">Bergabung dengan Komunitas Cendekia Nusantara</h2>
+        <p class="section-desc" data-i18n="adm_desc">
+          Proses seleksi dirancang objektif dan menyeluruh untuk mengenal potensi akademik, karakter, serta minat unik setiap calon siswa.
+        </p>
+      </div>
+
+      <!-- 4-Step Registration Guide -->
+      <div class="steps-grid reveal">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 data-i18n="step_1_t">Persiapan Dokumen</h4>
+          <p data-i18n="step_1_d">Siapkan rapor SMP semester 1–5, akta kelahiran, kartu keluarga, dan portofolio prestasi (jika ada).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 data-i18n="step_2_t">Pengisian Formulir</h4>
+          <p data-i18n="step_2_d">Lengkapi formulir pendaftaran daring di bawah ini dan pilih jadwal kunjungan atau asesmen.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 data-i18n="step_3_t">Asesmen & Wawancara</h4>
+          <p data-i18n="step_3_d">Tes potensi akademik (literasi, numerasi, bahasa Inggris) serta wawancara calon siswa dan orang tua.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 data-i18n="step_4_t">Pengumuman & Daftar Ulang</h4>
+          <p data-i18n="step_4_d">Hasil seleksi diumumkan dalam 7 hari kerja melalui email resmi dan portal penerimaan siswa.</p>
+        </div>
+      </div>
+
+      <!-- Online Registration Form + FAQ Accordion -->
+      <div class="admissions-workspace reveal">
+        <div class="form-card">
+          <span class="eyebrow" style="margin-bottom: 0.4rem;" data-i18n="form_adm_tag">Formulir Daring</span>
+          <h3 style="font-size: 1.85rem; margin-bottom: 1.5rem;" data-i18n="form_adm_title">Registrasi Calon Siswa Baru</h3>
+
+          <form id="admissionForm">
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="studentName" data-i18n="lbl_student_name">Nama Lengkap Calon Siswa *</label>
+                <input type="text" id="studentName" class="form-control" required placeholder="Contoh: Arya Pratama" />
+              </div>
+              <div class="form-group">
+                <label for="originSchool" data-i18n="lbl_origin_school">Asal Sekolah (SMP/Sederajat) *</label>
+                <input type="text" id="originSchool" class="form-control" required placeholder="Contoh: SMP Negeri 1 Jakarta" />
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="gradeEntry" data-i18n="lbl_grade">Jenjang Tujuan *</label>
+                <select id="gradeEntry" class="form-control" required>
+                  <option value="Kelas X">Kelas X (Tahun Ajaran Baru)</option>
+                  <option value="Kelas XI (Pindahan)">Kelas XI (Mutasi / Pindahan)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interestTrack" data-i18n="lbl_track">Minat Akademik Utama</label>
+                <select id="interestTrack" class="form-control">
+                  <option value="STEM & Sains">STEM & Sains</option>
+                  <option value="Ekonomi & Bisnis Global">Ekonomi & Bisnis Global</option>
+                  <option value="Humaniora & Hubungan Internasional">Humaniora & Hubungan Internasional</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="parentName" data-i18n="lbl_parent_name">Nama Orang Tua / Wali *</label>
+                <input type="text" id="parentName" class="form-control" required placeholder="Nama lengkap orang tua" />
+              </div>
+              <div class="form-group">
+                <label for="parentPhone" data-i18n="lbl_phone">Nomor WhatsApp Aktif *</label>
+                <input type="tel" id="parentPhone" class="form-control" required placeholder="+62 812-xxxx-xxxx" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="parentEmail" data-i18n="lbl_email">Alamat Email *</label>
+              <input type="email" id="parentEmail" class="form-control" required placeholder="nama@email.com" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" data-i18n="btn_submit_adm">
+              Kirim Pendaftaran Online
+            </button>
+
+            <div class="form-feedback" id="admissionFeedback"></div>
+          </form>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div>
+          <span class="eyebrow" data-i18n="faq_eyebrow">Pertanyaan Umum</span>
+          <h3 style="font-size: 1.85rem; margin-bottom: 1.5rem;" data-i18n="faq_title">Informasi Seputar Penerimaan</h3>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-question">
+                <span data-i18n="faq_1_q">Apakah tersedia program beasiswa bagi calon siswa?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer" data-i18n="faq_1_a">
+                Ya. Nusantara High School menyediakan Beasiswa Prestasi Akademik, Sains, Kepemimpinan, Seni, dan Olahraga dengan potongan biaya pendidikan mulai dari 25% hingga 100%.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span data-i18n="faq_2_q">Bagaimana bahasa pengantar yang digunakan di kelas?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer" data-i18n="faq_2_a">
+                Kami menerapkan pendekatan bilingual terstruktur: Bahasa Indonesia dan Bahasa Inggris akademik digunakan secara proporsional untuk memastikan kesiapan studi di universitas nasional maupun luar negeri.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span data-i18n="faq_3_q">Dapatkah orang tua menjadwalkan tur kampus (Campus Tour)?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer" data-i18n="faq_3_a">
+                Tentu. Kunjungan kampus pribadi dilayani setiap Senin hingga Sabtu pukul 08.00–15.00 WIB melalui reservasi dengan tim Admissions kami.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span data-i18n="faq_4_q">Berapa jumlah maksimal siswa dalam satu ruang kelas?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer" data-i18n="faq_4_a">
+                Setiap kelas dibatasi maksimal 18 siswa agar interaksi diskusi, praktikum, dan pembinaan karakter berlangsung optimal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. KONTAK (PREMIUM CONTACT EXPERIENCE)
+       ======================================================================== -->
+  <section id="kontak" class="contact-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="cnt_eyebrow">Hubungi Kami</span>
+        <h2 class="section-title" data-i18n="cnt_title">Kunjungi Kampus & Konsultasikan Masa Depan Putra-Putri Anda</h2>
+      </div>
+
+      <div class="contact-grid reveal">
+        <!-- Left: Editorial Campus Photo, Details, WhatsApp & Map -->
+        <div>
+          <div class="contact-editorial-photo">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=85" alt="Lingkungan Kampus Nusantara High School" />
+          </div>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <strong data-i18n="cnt_addr_lbl">Alamat Kampus</strong>
+              <span>Jl. Cendekia Nusantara No. 88, Kebayoran Baru, Jakarta Selatan 12190</span>
+            </div>
+            <div class="contact-info-item">
+              <strong data-i18n="cnt_phone_lbl">Telepon & Layanan Admissions</strong>
+              <a href="tel:+62217208899">(021) 720-8899 / +62 811-8899-2026</a>
+            </div>
+            <div class="contact-info-item">
+              <strong data-i18n="cnt_email_lbl">Email Resmi</strong>
+              <a href="mailto:admissions@nusantarahigh.sch.id">admissions@nusantarahigh.sch.id</a>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.75rem;">
+            <a href="https://wa.me/6281188992026?text=Halo%20Admissions%20Nusantara%20High%20School,%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20siswa%20baru." target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btn_whatsapp">
+              Chat WhatsApp Admissions
+            </a>
+            <a href="mailto:admissions@nusantarahigh.sch.id" class="btn btn-outline" data-i18n="btn_email_direct">
+              Kirim Email
+            </a>
+          </div>
+
+          <iframe
+            class="map-embed"
+            title="Lokasi Nusantara High School"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=106.7920%2C-6.2480%2C106.8120%2C-6.2340&amp;layer=mapnik&amp;marker=-6.2410%2C106.8020">
+          </iframe>
+        </div>
+
+        <!-- Right: Direct Contact Message Form -->
+        <div class="form-card">
+          <span class="eyebrow" style="margin-bottom: 0.4rem;" data-i18n="msg_tag">Pesan Langsung</span>
+          <h3 style="font-size: 1.85rem; margin-bottom: 0.65rem;" data-i18n="msg_title">Jadwalkan Konsultasi atau Kunjungan</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.65rem;" data-i18n="msg_desc">
+            Tim humas dan konselor akademik kami akan merespons pesan Anda dalam waktu maksimal 1x24 jam kerja.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName" data-i18n="lbl_cnt_name">Nama Lengkap *</label>
+              <input type="text" id="contactName" class="form-control" required placeholder="Nama Anda" />
+            </div>
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="contactEmail" data-i18n="lbl_cnt_email">Email *</label>
+                <input type="email" id="contactEmail" class="form-control" required placeholder="anda@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="contactSubject" data-i18n="lbl_cnt_topic">Topik Pertanyaan</label>
+                <select id="contactSubject" class="form-control">
+                  <option value="Informasi Pendaftaran">Informasi Pendaftaran</option>
+                  <option value="Reservasi Tur Kampus">Reservasi Tur Kampus</option>
+                  <option value="Program Beasiswa">Program Beasiswa</option>
+                  <option value="Kerja Sama Institusi">Kerja Sama Institusi</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage" data-i18n="lbl_cnt_msg">Pesan Anda *</label>
+              <textarea id="contactMessage" rows="4" class="form-control" required placeholder="Tuliskan pertanyaan atau jadwal kunjungan yang diinginkan..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btn_send_msg">
+              Kirim Pesan
+            </button>
+            <div class="form-feedback" id="contactFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       11. MINIMALIST LUXURY FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.85rem;">
+            <svg width="36" height="42" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 3L6 13V34C6 51.5 17.2 65.8 32 71C46.8 65.8 58 51.5 58 34V13L32 3Z" fill="#0F2557" stroke="#C5A059" stroke-width="2.5"/>
+              <path d="M32 14C34.5 17.5 35.5 20 33.5 22.5C32.5 23.8 31.5 23.8 30.5 22.5C28.5 20 29.5 17.5 32 14Z" fill="#C5A059"/>
+              <path d="M18 35C22.5 33.5 27.5 34.5 32 37C36.5 34.5 41.5 33.5 46 35V46C41.5 44.5 36.5 45.5 32 48C27.5 45.5 22.5 44.5 18 46V35Z" fill="#FFFFFF"/>
+            </svg>
+            <div>
+              <div class="footer-brand-name">Nusantara High School</div>
+              <div style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light);">Holistic Excellence</div>
+            </div>
+          </div>
+          <p class="footer-desc" data-i18n="footer_desc">
+            Institusi pendidikan menengah atas yang memadukan keunggulan akademik, integritas karakter, dan kepemimpinan global.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title" data-i18n="footer_nav_title">Navigasi</div>
+          <ul class="footer-links">
+            <li><a href="#tentang" data-i18n="nav_about">Tentang Kami</a></li>
+            <li><a href="#akademik" data-i18n="nav_academic">Akademik</a></li>
+            <li><a href="#fasilitas" data-i18n="nav_facilities">Fasilitas</a></li>
+            <li><a href="#prestasi" data-i18n="nav_achievements">Prestasi</a></li>
+            <li><a href="#pendaftaran" data-i18n="nav_admissions">Pendaftaran</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title" data-i18n="footer_hours_title">Jam Operasional</div>
+          <ul class="footer-links">
+            <li data-i18n="footer_h1">Senin – Jumat: 07.00 – 17.00 WIB</li>
+            <li data-i18n="footer_h2">Sabtu (Admissions): 08.00 – 14.00 WIB</li>
+            <li>admissions@nusantarahigh.sch.id</li>
+            <li>(021) 720-8899</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Nusantara High School. All Rights Reserved.</span>
+        <span data-i18n="footer_motto">Sapientia • Integritas • Ductus</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       12. INTERACTIVE LIGHTBOX & EDITORIAL READER MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="editorialModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <img src="" alt="" class="modal-img" id="modalImg" />
+      <div class="modal-content">
+        <span class="eyebrow" id="modalTag" style="margin-bottom: 0.3rem;"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       13. VANILLA JAVASCRIPT (BILINGUAL ID/EN, NAVBAR, TABS, FILTER, SEARCH, FORMS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* 1. BILINGUAL DICTIONARY (ID / EN) */
+      const translations = {
+        id: {
+          nav_home: "Beranda",
+          nav_about: "Tentang Kami",
+          nav_academic: "Akademik",
+          nav_facilities: "Fasilitas",
+          nav_student: "Kehidupan Siswa",
+          nav_achievements: "Prestasi",
+          nav_news: "Berita",
+          nav_contact: "Kontak",
+          nav_admissions: "Pendaftaran",
+          cta_apply_short: "Daftar Sekarang",
+          cta_apply_hero: "Pendaftaran Siswa Baru",
+          cta_explore: "Jelajahi Profil Sekolah",
+          hero_badge: "Penerimaan Tahun Ajaran 2026 / 2027",
+          hero_title: "Membentuk Pemimpin Masa Depan Melalui <em>Keunggulan Holistik.</em>",
+          hero_lead: "Nusantara High School memadukan ketajaman akademik berstandar global dengan pembentukan karakter luhur, kepemimpinan, serta eksplorasi bakat setiap siswa dalam lingkungan kampus yang inspiratif.",
+          pillar_1: "Kurikulum Holistik",
+          pillar_2: "Karakter & Kepemimpinan",
+          pillar_3: "Rasio Kelas 1 : 18",
+          hero_cap_tag: "Kampus Utama • Akreditasi A Unggul",
+          hero_cap_title: "Tradisi Akademik Berkelas dalam Atmosfer Belajar Modern",
+          stat_1_label: "Diterima Universitas Top",
+          stat_1_note: "PTN unggulan & universitas dunia",
+          stat_2_label: "Rasio Guru & Siswa",
+          stat_2_note: "Pendampingan personal intensif",
+          stat_3_label: "Penghargaan Nasional & Global",
+          stat_3_note: "Olimpiade sains, seni, dan debat",
+          stat_4_label: "Klub & Ekstrakurikuler",
+          stat_4_note: "Riset, kepemimpinan, olahraga & seni",
+          about_eyebrow: "Tentang Institusi",
+          about_title: "Warisan Keunggulan & Filosofi Holistic Education",
+          about_p1: "Didirikan pada tahun 1998, Nusantara High School hadir sebagai institusi pendidikan menengah atas yang berdedikasi mencetak generasi cendekia berkarakter kebangsaan dan berwawasan global.",
+          about_p2: "Melalui pendekatan Holistic Education, setiap siswa dibimbing secara seimbang dalam aspek kognitif, kedisiplinan moral, kreativitas seni, ketangguhan fisik, serta jiwa kepemimpinan kolaboratif.",
+          about_quote: "“Pendidikan sejati tidak sekadar mengasah kecerdasan intelektual, melainkan menumbuhkan integritas, empati, dan keberanian untuk memberi dampak.”",
+          about_quote_author: "— Dr. Hendra Wijaya, M.Ed. • Kepala Sekolah",
+          vision_title: "Visi Sekolah",
+          vision_text: "Menjadi sekolah menengah atas rujukan utama yang melahirkan pemimpin berintegritas, berpikir kritis, dan unggul di kancah nasional maupun internasional.",
+          mission_title: "Misi Utama",
+          mission_1: "Menyelenggarakan pembelajaran berbasis riset dan berpikir kritis.",
+          mission_2: "Menanamkan budaya disiplin, etika, dan kepedulian sosial.",
+          mission_3: "Mengembangkan potensi unik setiap siswa secara terarah.",
+          val_1_t: "Integritas",
+          val_1_d: "Menjunjung tinggi kejujuran akademik, tanggung jawab pribadi, dan etika dalam setiap tindakan.",
+          val_2_t: "Keunggulan",
+          val_2_d: "Mendorong standar tertinggi dalam penguasaan ilmu pengetahuan, riset, dan karya kreatif.",
+          val_3_t: "Kepemimpinan",
+          val_3_d: "Melatih keberanian mengambil inisiatif, kemampuan komunikasi, dan kolaborasi lintas budaya.",
+          val_4_t: "Keseimbangan",
+          val_4_d: "Menyelaraskan ketajaman intelektual dengan kesehatan jasmani, seni, dan kepekaan sosial.",
+          lead_1_r: "Kepala Sekolah",
+          lead_2_r: "Wakil Bidang Akademik",
+          lead_2_c: "Kurikulum & Riset Siswa",
+          lead_3_r: "Wakil Bidang Kesiswaan",
+          lead_3_c: "Karakter & Pengembangan Bakat",
+          acad_eyebrow: "Sistem Akademik",
+          acad_title: "Kurikulum Terstruktur untuk Pertumbuhan Holistik",
+          acad_desc: "Mengintegrasikan Kurikulum Nasional Merdeka dengan pengayaan standar internasional (Cambridge Enrichment), pembelajaran berbasis proyek, dan asesmen portofolio berkelanjutan.",
+          tab_grade_x: "Kelas X — Fondasi & Eksplorasi",
+          tab_grade_xi: "Kelas XI — Penjurusan & Riset",
+          tab_grade_xii: "Kelas XII — Akselerasi & Universitas",
+          gx_tag: "Tahun Pertama • Foundation Year",
+          gx_title: "Membangun Fondasi Literasi, Numerasi, dan Karakter",
+          gx_desc: "Siswa Kelas X diperkenalkan pada seluruh spektrum ilmu pengetahuan untuk memetakan minat dan bakat alami sebelum memilih fokus peminatan di jenjang berikutnya.",
+          gxi_tag: "Tahun Kedua • Specialization & Research",
+          gxi_title: "Pendalaman Peminatan & Karya Tulis Ilmiah",
+          gxi_desc: "Siswa memilih klaster peminatan (STEM, Ilmu Sosial & Ekonomi, atau Humaniora & Bahasa) disertai bimbingan riset individual bersama dosen dan guru pembimbing.",
+          gxii_tag: "Tahun Ketiga • University Readiness",
+          gxii_title: "Kematangan Akademik & Persiapan Perguruan Tinggi",
+          gxii_desc: "Fokus pada penguasaan materi tingkat lanjut, proyek pengabdian masyarakat (Capstone Project), serta konsultasi intensif menuju universitas terbaik di dalam dan luar negeri.",
+          hol_1_tag: "Program Unggulan 01",
+          hol_1_t: "Bilingual & Global Immersion",
+          hol_1_d: "Pengantar bilingual pada mata pelajaran sains dan ekonomi serta program pertukaran pelajar internasional.",
+          hol_2_tag: "Program Unggulan 02",
+          hol_2_t: "Character & Ethics Studio",
+          hol_2_d: "Pembinaan kedisiplinan, kecerdasan emosional, dan proyek sosial nyata setiap semester.",
+          hol_3_tag: "Program Unggulan 03",
+          hol_3_t: "Academic Counseling",
+          hol_3_d: "Konselor akademik khusus yang merancang peta jalan studi lanjut setiap siswa sejak Kelas X.",
+          fac_eyebrow: "Fasilitas Kampus",
+          fac_title: "Ruang Belajar Dirancang untuk Inspirasi & Presisi",
+          fac_desc: "Klik pada setiap foto fasilitas untuk melihat tampilan penuh dan detail arsitektur pendukung pembelajaran siswa.",
+          zoom_label: "Perbesar Foto",
+          fac_1_t: "Perpustakaan Utama & Ruang Riset Digital",
+          fac_1_d: "Koleksi lebih dari 25.000 literatur cetak, akses jurnal global, serta ruang baca yang tenang dan hangat.",
+          fac_2_t: "Laboratorium Sains & Robotika",
+          fac_2_d: "Fasilitas eksperimen fisika, kimia, biologi, dan rekayasa teknologi dengan standar keselamatan internasional.",
+          fac_3_t: "Ruang Kelas Kolaboratif",
+          fac_3_d: "Kapasitas 18 siswa dengan tata ruang ergonomis, pencahayaan alami, dan perangkat presentasi interaktif.",
+          fac_4_t: "Auditorium & Studio Seni",
+          fac_4_d: "Panggung akustik untuk resital musik, teater, pameran seni rupa, dan kuliah umum tokoh nasional.",
+          fac_5_t: "Kompleks Olahraga Terpadu",
+          fac_5_d: "Arena basket indoor, lapangan hijau, dan fasilitas kebugaran untuk membentuk sportivitas dan ketahanan fisik.",
+          life_eyebrow: "Kehidupan Siswa",
+          life_title: "Ruang Tumbuh di Luar Dinding Kelas",
+          life_desc: "Di Nusantara High School, setiap sore adalah kesempatan untuk mengasah bakat, berorganisasi, dan membangun persahabatan seumur hidup melalui komunitas yang suportif.",
+          life_c1_t: "Organisasi Siswa (OSIS & MPK)",
+          life_c1_d: "Melatih tata kelola organisasi, manajemen acara besar sekolah, dan diplomasi perwakilan siswa.",
+          life_c2_t: "Klub Sains & Model UN",
+          life_c2_d: "Forum debat bahasa Inggris, simulasi sidang PBB, robotika, dan klub karya ilmiah remaja.",
+          life_c3_t: "Seni, Musik & Jurnalistik",
+          life_c3_d: "Orkestra kamar, paduan suara, fotografi editorial, teater, dan redaksi majalah kampus.",
+          life_c4_t: "Bakti Sosial & Lingkungan",
+          life_c4_d: "Program mengajar desa binaan, konservasi lingkungan, dan gerakan filantropi siswa.",
+          rhythm_eyebrow: "Ritme Harian Siswa",
+          rhythm_title: "Keseimbangan Akademik, Refleksi, dan Ekstrakurikuler",
+          rhy_1_t: "Morning Assembly & Literasi",
+          rhy_1_d: "Refleksi pagi, pembinaan karakter, dan sesi membaca senyap bersama wali kelas.",
+          rhy_2_t: "Sesi Akademik Inti",
+          rhy_2_d: "Pembelajaran interaktif di kelas kolaboratif dan praktikum laboratorium.",
+          rhy_3_t: "Seminar Peminatan & Riset",
+          rhy_3_d: "Pendalaman mata pelajaran pilihan, klinik akademik, dan bimbingan karya ilmiah.",
+          rhy_4_t: "Ekstrakurikuler & Olahraga",
+          rhy_4_d: "Latihan klub seni, olahraga tim, rapat OSIS, dan pengembangan minat bakat.",
+          ach_eyebrow: "Jejak Prestasi",
+          ach_title: "Dedikasi yang Berbuah Pengakuan Nasional & Dunia",
+          ach_desc: "Saring pencapaian siswa dan institusi Nusantara High School berdasarkan bidang keahlian.",
+          flt_all: "Semua Kategori",
+          flt_science: "Sains & Riset",
+          flt_leadership: "Debat & Kepemimpinan",
+          flt_arts: "Seni & Olahraga",
+          news_eyebrow: "Jurnal & Berita",
+          news_title: "Warta Kampus Nusantara",
+          news_feat_cat: "Editorial Utama",
+          news_feat_t: "98,4% Lulusan Angkatan 2026 Diterima di Perguruan Tinggi Terbaik Dunia",
+          news_feat_d: "Pendampingan konseling akademik sejak Kelas X serta budaya riset mandiri mengantarkan para lulusan menembus kampus-kampus terkemuka di Asia, Eropa, dan Amerika Utara.",
+          read_more: "Baca Selengkapnya →",
+          adm_eyebrow: "Pendaftaran Siswa Baru",
+          adm_title: "Bergabung dengan Komunitas Cendekia Nusantara",
+          adm_desc: "Proses seleksi dirancang objektif dan menyeluruh untuk mengenal potensi akademik, karakter, serta minat unik setiap calon siswa.",
+          step_1_t: "Persiapan Dokumen",
+          step_1_d: "Siapkan rapor SMP semester 1–5, akta kelahiran, kartu keluarga, dan portofolio prestasi (jika ada).",
+          step_2_t: "Pengisian Formulir",
+          step_2_d: "Lengkapi formulir pendaftaran daring di bawah ini dan pilih jadwal kunjungan atau asesmen.",
+          step_3_t: "Asesmen & Wawancara",
+          step_3_d: "Tes potensi akademik (literasi, numerasi, bahasa Inggris) serta wawancara calon siswa dan orang tua.",
+          step_4_t: "Pengumuman & Daftar Ulang",
+          step_4_d: "Hasil seleksi diumumkan dalam 7 hari kerja melalui email resmi dan portal penerimaan siswa.",
+          form_adm_tag: "Formulir Daring",
+          form_adm_title: "Registrasi Calon Siswa Baru",
+          btn_submit_adm: "Kirim Pendaftaran Online",
+          faq_eyebrow: "Pertanyaan Umum",
+          faq_title: "Informasi Seputar Penerimaan",
+          cnt_eyebrow: "Hubungi Kami",
+          cnt_title: "Kunjungi Kampus & Konsultasikan Masa Depan Putra-Putri Anda",
+          btn_whatsapp: "Chat WhatsApp Admissions",
+          btn_email_direct: "Kirim Email",
+          msg_tag: "Pesan Langsung",
+          msg_title: "Jadwalkan Konsultasi atau Kunjungan",
+          btn_send_msg: "Kirim Pesan"
+        },
+        en: {
+          nav_home: "Home",
+          nav_about: "About Us",
+          nav_academic: "Academics",
+          nav_facilities: "Facilities",
+          nav_student: "Student Life",
+          nav_achievements: "Achievements",
+          nav_news: "News",
+          nav_contact: "Contact",
+          nav_admissions: "Admissions",
+          cta_apply_short: "Apply Now",
+          cta_apply_hero: "Student Admissions",
+          cta_explore: "Explore School Profile",
+          hero_badge: "Admissions Open • Academic Year 2026 / 2027",
+          hero_title: "Shaping Future Leaders Through <em>Holistic Excellence.</em>",
+          hero_lead: "Nusantara High School blends globally benchmarked academic rigor with noble character formation, leadership, and individual talent discovery within an inspiring campus.",
+          pillar_1: "Holistic Curriculum",
+          pillar_2: "Character & Leadership",
+          pillar_3: "1 : 18 Class Ratio",
+          hero_cap_tag: "Main Campus • Accredited A Distinction",
+          hero_cap_title: "Distinguished Academic Tradition in a Modern Learning Atmosphere",
+          stat_1_label: "Top University Placement",
+          stat_1_note: "Leading national & global universities",
+          stat_2_label: "Faculty-to-Student Ratio",
+          stat_2_note: "Dedicated personal mentorship",
+          stat_3_label: "National & Global Awards",
+          stat_3_note: "Science olympiads, arts, and debate",
+          stat_4_label: "Clubs & Extracurriculars",
+          stat_4_note: "Research, leadership, athletics & arts",
+          about_eyebrow: "About the Institution",
+          about_title: "A Legacy of Excellence & Holistic Education Philosophy",
+          about_p1: "Founded in 1998, Nusantara High School stands as a premier senior high school dedicated to nurturing scholars with strong national identity and global perspective.",
+          about_p2: "Through our Holistic Education framework, students grow harmoniously across cognitive mastery, moral discipline, artistic creativity, physical resilience, and collaborative leadership.",
+          about_quote: "“True education does not merely sharpen the intellect; it cultivates integrity, empathy, and the courage to create meaningful impact.”",
+          about_quote_author: "— Dr. Hendra Wijaya, M.Ed. • Head of School",
+          vision_title: "School Vision",
+          vision_text: "To be the leading senior high school benchmark that nurtures principled, critical-thinking leaders who excel nationally and internationally.",
+          mission_title: "Core Mission",
+          mission_1: "Deliver research-driven, inquiry-based academic instruction.",
+          mission_2: "Instill a culture of discipline, ethics, and civic responsibility.",
+          mission_3: "Cultivate every student's unique potential with purposeful guidance.",
+          val_1_t: "Integrity",
+          val_1_d: "Upholding academic honesty, personal accountability, and ethical conduct in every endeavor.",
+          val_2_t: "Excellence",
+          val_2_d: "Pursuing the highest standards in scholarship, scientific inquiry, and creative work.",
+          val_3_t: "Leadership",
+          val_3_d: "Fostering initiative, articulate communication, and cross-cultural collaboration.",
+          val_4_t: "Balance",
+          val_4_d: "Harmonizing intellectual rigor with physical vitality, artistic expression, and empathy.",
+          lead_1_r: "Head of School",
+          lead_2_r: "Vice Principal for Academics",
+          lead_2_c: "Curriculum & Student Research",
+          lead_3_r: "Vice Principal for Student Affairs",
+          lead_3_c: "Character & Talent Development",
+          acad_eyebrow: "Academic System",
+          acad_title: "Structured Curriculum for Holistic Growth",
+          acad_desc: "Integrating the National Merdeka Curriculum with Cambridge Enrichment, project-based learning, and continuous portfolio assessment.",
+          tab_grade_x: "Grade X — Foundation & Exploration",
+          tab_grade_xi: "Grade XI — Specialization & Research",
+          tab_grade_xii: "Grade XII — Acceleration & University",
+          gx_tag: "First Year • Foundation Year",
+          gx_title: "Building Foundations in Literacy, Numeracy, and Character",
+          gx_desc: "Grade X students explore the full spectrum of sciences and humanities to map their natural aptitudes before selecting specialized academic tracks.",
+          gxi_tag: "Second Year • Specialization & Research",
+          gxi_title: "Track Specialization & Independent Scholarly Research",
+          gxi_desc: "Students select specialized clusters (STEM, Economics & Social Sciences, or Humanities & Languages) paired with one-on-one faculty research mentorship.",
+          gxii_tag: "Third Year • University Readiness",
+          gxii_title: "Academic Mastery & Higher Education Preparation",
+          gxii_desc: "Focused on advanced coursework, community Capstone Projects, and intensive counseling toward top domestic and international universities.",
+          hol_1_tag: "Signature Program 01",
+          hol_1_t: "Bilingual & Global Immersion",
+          hol_1_d: "Bilingual instruction in sciences and economics alongside international student exchange partnerships.",
+          hol_2_tag: "Signature Program 02",
+          hol_2_t: "Character & Ethics Studio",
+          hol_2_d: "Structured discipline, emotional intelligence workshops, and community service projects each semester.",
+          hol_3_tag: "Signature Program 03",
+          hol_3_t: "Academic Counseling",
+          hol_3_d: "Dedicated university counselors designing individualized higher-education roadmaps starting in Grade X.",
+          fac_eyebrow: "Campus Facilities",
+          fac_title: "Learning Spaces Crafted for Inspiration & Precision",
+          fac_desc: "Click on any facility photograph to inspect full-resolution views and architectural details supporting student learning.",
+          zoom_label: "Enlarge Photo",
+          fac_1_t: "Main Library & Digital Research Hub",
+          fac_1_d: "Over 25,000 print volumes, global academic journal access, and serene acoustic reading rooms.",
+          fac_2_t: "Integrated Science & Robotics Laboratories",
+          fac_2_d: "Dedicated laboratories for physics, analytical chemistry, biology, and engineering built to international safety standards.",
+          fac_3_t: "Collaborative Smart Classrooms",
+          fac_3_d: "Capped at 18 students with ergonomic seating, natural daylighting, and interactive presentation displays.",
+          fac_4_t: "Auditorium & Performing Arts Studio",
+          fac_4_d: "Acoustic hall for chamber recitals, theater productions, fine art exhibitions, and guest lectures.",
+          fac_5_t: "Integrated Athletic Complex",
+          fac_5_d: "Indoor competition basketball arena, green fields, and fitness facilities promoting sportsmanship and vitality.",
+          life_eyebrow: "Student Life",
+          life_title: "Room to Grow Beyond Classroom Walls",
+          life_desc: "At Nusantara High School, every afternoon invites students to refine their talents, lead organizations, and build lifelong friendships.",
+          life_c1_t: "Student Council (OSIS & MPK)",
+          life_c1_d: "Developing organizational governance, flagship campus event management, and student diplomacy.",
+          life_c2_t: "Science Clubs & Model UN",
+          life_c2_d: "English parliamentary debate, Model United Nations, robotics engineering, and youth research societies.",
+          life_c3_t: "Arts, Music & Journalism",
+          life_c3_d: "Chamber orchestra, choir, editorial photography, drama, and the student magazine editorial board.",
+          life_c4_t: "Social Service & Sustainability",
+          life_c4_d: "Partner-village teaching fellowships, environmental conservation, and student-led philanthropy.",
+          rhythm_eyebrow: "Daily Student Rhythm",
+          rhythm_title: "Balancing Academics, Reflection, and Co-Curriculars",
+          rhy_1_t: "Morning Assembly & Literacy",
+          rhy_1_d: "Morning reflection, character mentorship, and quiet reading sessions with homeroom advisors.",
+          rhy_2_t: "Core Academic Sessions",
+          rhy_2_d: "Interactive seminar learning in collaborative classrooms and science laboratories.",
+          rhy_3_t: "Specialization & Research Seminars",
+          rhy_3_d: "Elective track deepening, academic clinics, and individual research supervision.",
+          rhy_4_t: "Extracurriculars & Athletics",
+          rhy_4_d: "Arts ensembles, varsity sports training, student council meetings, and talent workshops.",
+          ach_eyebrow: "Track Record",
+          ach_title: "Dedication Recognized on National & Global Stages",
+          ach_desc: "Filter student and institutional milestones of Nusantara High School by discipline.",
+          flt_all: "All Categories",
+          flt_science: "Science & Research",
+          flt_leadership: "Debate & Leadership",
+          flt_arts: "Arts & Athletics",
+          news_eyebrow: "Journal & News",
+          news_title: "Nusantara Campus Chronicle",
+          news_feat_cat: "Cover Story",
+          news_feat_t: "98.4% of Class of 2026 Graduates Admitted to Top Global Universities",
+          news_feat_d: "Individualized counseling from Grade X and a culture of independent research propelled graduates into leading universities across Asia, Europe, and North America.",
+          read_more: "Read Full Story →",
+          adm_eyebrow: "Student Admissions",
+          adm_title: "Join the Nusantara Scholar Community",
+          adm_desc: "Our admissions process is thoughtfully designed to recognize each applicant's academic potential, character, and unique passions.",
+          step_1_t: "Document Preparation",
+          step_1_d: "Prepare junior high transcripts (semesters 1–5), birth certificate, family card, and achievement portfolio.",
+          step_2_t: "Online Application",
+          step_2_d: "Complete the online registration form below and select your preferred campus visit or assessment date.",
+          step_3_t: "Assessment & Interview",
+          step_3_d: "Academic aptitude evaluation (literacy, numeracy, English) followed by student and parent interviews.",
+          step_4_t: "Offer & Enrollment",
+          step_4_d: "Admissions decisions are released within 7 working days via official email and the admissions portal.",
+          form_adm_tag: "Online Application",
+          form_adm_title: "Prospective Student Registration",
+          btn_submit_adm: "Submit Online Application",
+          faq_eyebrow: "Frequently Asked Questions",
+          faq_title: "Admissions Information",
+          cnt_eyebrow: "Contact Us",
+          cnt_title: "Visit Our Campus & Consult Your Child's Future",
+          btn_whatsapp: "WhatsApp Admissions Chat",
+          btn_email_direct: "Send Email",
+          msg_tag: "Direct Inquiry",
+          msg_title: "Schedule a Consultation or Campus Tour",
+          btn_send_msg: "Send Message"
+        }
+      };
+
+      const langButtons = document.querySelectorAll(".lang-btn");
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          langButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.documentElement.lang = lang;
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (translations[lang] && translations[lang][key]) {
+              el.innerHTML = translations[lang][key];
+            }
+          });
+
+          const searchInput = document.getElementById("newsSearch");
+          if (searchInput) {
+            searchInput.placeholder = lang === "en" ? "Search articles or topics..." : "Cari artikel atau topik...";
+          }
+        });
+      });
+
+      /* 2. NAVBAR SCROLL TRANSITION & ACTIVE SECTION HIGHLIGHT */
+      const navbar = document.getElementById("navbar");
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      function handleScroll() {
+        if (window.scrollY > 40) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        let currentId = "";
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 140;
+          if (window.scrollY >= top) {
+            currentId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${currentId}`) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
+      /* 3. MOBILE DRAWER MENU */
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      mobileToggle.addEventListener("click", () => {
+        mobileToggle.classList.toggle("open");
+        mobileDrawer.classList.toggle("open");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileToggle.classList.remove("open");
+          mobileDrawer.classList.remove("open");
+        });
+      });
+
+      /* 4. SUBTLE FADE-IN REVEAL ON SCROLL */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      /* 5. ACADEMIC GRADE LEVEL TABS (X, XI, XII) */
+      const gradeTabs = document.querySelectorAll(".grade-tab");
+      const gradePanels = document.querySelectorAll(".grade-panel");
+
+      gradeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-grade");
+          gradeTabs.forEach((t) => t.classList.remove("active"));
+          gradePanels.forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          const activePanel = document.getElementById(`grade-${target}`);
+          if (activePanel) activePanel.classList.add("active");
+        });
+      });
+
+      /* 6. ACHIEVEMENT CATEGORY FILTER */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const achievementCards = document.querySelectorAll(".achievement-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          achievementCards.forEach((card) => {
+            const cat = card.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              card.style.display = "flex";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      /* 7. LIVE NEWS SEARCH */
+      const newsSearch = document.getElementById("newsSearch");
+      const newsItems = document.querySelectorAll(".news-item");
+      const newsEmptyState = document.getElementById("newsEmptyState");
+
+      newsSearch.addEventListener("input", () => {
+        const query = newsSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        newsItems.forEach((item) => {
+          const text = (item.textContent + " " + (item.getAttribute("data-keywords") || "")).toLowerCase();
+          if (text.includes(query)) {
+            item.style.display = "";
+            visibleCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        newsEmptyState.style.display = visibleCount === 0 ? "block" : "none";
+      });
+
+      /* 8. INTERACTIVE LIGHTBOX & ARTICLE MODAL */
+      const modal = document.getElementById("editorialModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalImg = document.getElementById("modalImg");
+      const modalTag = document.getElementById("modalTag");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+
+      function openModal(img, tag, title, body) {
+        modalImg.src = img;
+        modalImg.alt = title;
+        modalTag.textContent = tag;
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+        modal.classList.add("open");
+      }
+
+      document.querySelectorAll("[data-lightbox-img]").forEach((card) => {
+        card.addEventListener("click", () => {
+          openModal(
+            card.getAttribute("data-lightbox-img"),
+            card.getAttribute("data-lightbox-tag"),
+            card.getAttribute("data-lightbox-title"),
+            card.getAttribute("data-lightbox-desc")
+          );
+        });
+      });
+
+      document.querySelectorAll(".news-item").forEach((article) => {
+        article.addEventListener("click", () => {
+          openModal(
+            article.getAttribute("data-modal-img"),
+            article.getAttribute("data-modal-tag"),
+            article.getAttribute("data-modal-title"),
+            article.getAttribute("data-modal-body")
+          );
+        });
+      });
+
+      modalClose.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+
+      /* 9. FAQ ACCORDION */
+      document.querySelectorAll(".faq-question").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      /* 10. ONLINE ADMISSIONS & CONTACT FORM HANDLERS */
+      const admissionForm = document.getElementById("admissionForm");
+      const admissionFeedback = document.getElementById("admissionFeedback");
+
+      admissionForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const studentName = document.getElementById("studentName").value.trim();
+        const gradeEntry = document.getElementById("gradeEntry").value;
+        const regCode = "NHS-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+        admissionFeedback.innerHTML = `<strong>Terima kasih, ${studentName}.</strong> Data pendaftaran untuk <strong>${gradeEntry}</strong> telah tercatat dengan nomor registrasi <strong>${regCode}</strong>. Tim Admissions kami akan menghubungi Anda melalui WhatsApp/Email dalam 1x24 jam.`;
+        admissionFeedback.classList.add("show");
+        admissionForm.reset();
+      });
+
+      const contactForm = document.getElementById("contactForm");
+      const contactFeedback = document.getElementById("contactFeedback");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const sender = document.getElementById("contactName").value.trim();
+        const topic = document.getElementById("contactSubject").value;
+
+        contactFeedback.innerHTML = `<strong>Pesan terkirim, ${sender}.</strong> Permintaan terkait <strong>${topic}</strong> telah diteruskan ke sekretariat Nusantara High School.`;
+        contactFeedback.classList.add("show");
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
